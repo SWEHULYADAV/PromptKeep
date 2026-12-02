@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat Exporter</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand">
+        <img src="../icons/icon-32.png" alt="Logo" class="logo-icon">
+        <div class="brand-text">
+          <h1>Chat Exporter</h1>
+          <span class="version-badge">v1.0.0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Platform Connection Status Card -->
+    <div class="card status-card">
+      <div class="status-indicator">
+        <span id="statusDot" class="status-dot connecting"></span>
+        <span id="statusText" class="status-label">Detecting active chat...</span>
+      </div>
+      <div id="convMeta" class="conv-meta" style="display: none;">
+        <h2 id="convTitle" class="conv-title">Conversation</h2>
+        <span id="msgCountBadge" class="count-badge">0 messages</span>
+      </div>
+    </div>
+
+    <!-- Main Content (Shown when supported platform is active) -->
+    <main id="exportPanel">
+      <!-- Format Selection -->
+      <div class="section-group">
+        <label class="section-label">Export Format</label>
+        <div class="format-chips">
+          <button type="button" class="chip active" data-format="markdown">Markdown (.md)</button>
+          <button type="button" class="chip" data-format="json">JSON (.json)</button>
+          <button type="button" class="chip" data-format="text">Text (.txt)</button>
+          <button type="button" class="chip" data-format="html">HTML (.html)</button>
+          <button type="button" class="chip" data-format="docx">DOCX (.docx)</button>
+          <button type="button" class="chip" data-format="pdf">PDF / Print</button>
+          <button type="button" class="chip" data-format="zip">ZIP (.zip)</button>
+        </div>
+      </div>
+
+      <!-- Export Options Toggles -->
+      <div class="section-group">
+        <label class="section-label">Options</label>
+        <div class="toggle-list">
+          <label class="toggle-row">
+            <span class="toggle-title">Include Thinking / Reasoning</span>
+            <input type="checkbox" id="optThinking" checked>
+            <span class="switch"></span>
+          </label>
+          <label class="toggle-row">
+            <span class="toggle-title">Include Sources & Citations</span>
+            <input type="checkbox" id="optSources" checked>
+            <span class="switch"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Temporary / Incognito Chat Warning Card (Section 13.6) -->
+      <div id="tempChatCard" class="temp-chat-card" style="display: none;">
+        <div class="temp-card-title">⚠️ Temporary chat</div>
+        <p class="temp-card-body">This chat is not saved in history. Export it before you close this tab, or it is gone.</p>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <button id="btnExport" class="btn btn-primary">
+          <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/>
+          </svg>
+          <span id="btnExportText">Export Chat</span>
+        </button>
+
+        <button id="btnCopy" class="btn btn-secondary">
+          <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M8 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z"/>
+            <path d="M6 3a2 2 0 00-2 2v11a2 2 0 002 2h8a2 2 0 002-2V5a2 2 0 00-2-2 3 3 0 01-3 3H9a3 3 0 01-3-3z"/>
+          </svg>
+          <span id="btnCopyText">Copy Markdown</span>
+        </button>
+
+        <button id="btnCancel" class="btn btn-danger" style="display: none;">
+          <span>Cancel</span>
+        </button>
+      </div>
+
+      <!-- State Guidance Card (H36: Signed Out, Rate Limited, Schema Changed) -->
+      <div id="stateCard" class="state-card" style="display: none;"></div>
+
+      <!-- Progress / Notification Banner -->
+      <div id="noticeBanner" class="notice-banner" style="display: none;">
+        <div class="notice-header">
+          <span id="noticeText" class="notice-text">Exporting...</span>
+          <span id="noticePercent" class="notice-percent">0%</span>
+        </div>
+        <div id="noticeProgress" class="progress-bar-track">
+          <div id="progressBarFill" class="progress-bar-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Unsupported / Empty State View -->
+    <div id="unsupportedPanel" class="unsupported-panel" style="display: none;">
+      <p class="unsupported-msg">Open an active AI chat conversation in Chrome to export.</p>
+      <div class="supported-tags">
+        <span class="tag">ChatGPT</span>
+        <span class="tag">Claude</span>
+        <span class="tag">Gemini</span>
+        <span class="tag">DeepSeek</span>
+        <span class="tag">Perplexity</span>
+        <span class="tag">Grok</span>
+        <span class="tag">Copilot</span>
+        <span class="tag">Google AI Mode</span>
+        <span class="tag">12+ More</span>
+      </div>
+    </div>
+
+    <!-- Browser Built-In Panel / Non-Web Page State View -->
+    <div id="builtinPanel" class="unsupported-panel" style="display: none;">
+      <div style="font-size: 26px; margin-bottom: 8px;">🖥️</div>
+      <h3 style="font-size: 13px; font-weight: 700; color: var(--fg-main); margin-bottom: 8px;">This chat lives inside the browser, not on a web page</h3>
+      <p class="unsupported-msg" style="font-size: 12px; line-height: 1.5; text-align: left; background: var(--bg-card); padding: 10px; border-radius: 8px; border: 1px solid var(--border-line);">
+        Browser side panels (Gemini in Chrome, Edge Copilot, Brave Leo, Opera Aria, Firefox AI sidebar) cannot be read by any extension.<br><br>
+        <strong>What to do:</strong> Open the same chat on the platform website in a normal browser tab (e.g. <code>gemini.google.com</code> or <code>copilot.microsoft.com</code>) and export from there.
+      </p>
+    </div>
+  </div>
+
+  <!-- Load shim and brand constants -->
+  <script src="../shim.js"></script>
+  <script src="../brand.js"></script>
+  <!-- Load format engines into window.AI_FORMATS -->
+  <script src="../formats/markdown.js"></script>
+  <script src="../formats/json.js"></script>
+  <script src="../formats/text.js"></script>
+  <script src="../formats/html.js"></script>
+  <script src="../formats/docx.js"></script>
+  <script src="../formats/pdf.js"></script>
+  <script src="../formats/zip.js"></script>
+  <!-- Load main popup script -->
+  <script src="popup.js"></script>
+</body>
+</html>

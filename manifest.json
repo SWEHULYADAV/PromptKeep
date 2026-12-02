@@ -1,0 +1,187 @@
+{
+  "manifest_version": 3,
+  "name": "Universal AI Chat Exporter",
+  "version": "1.0.0",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "universal-ai-chat-exporter@antigravity.local",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "description": "Export conversations from 20 AI platforms into Markdown, JSON, HTML, PDF, DOCX, TXT. Client-side, privacy-first.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Universal AI Chat Exporter",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "downloads",
+    "storage",
+    "alarms",
+    "unlimitedStorage",
+    "offscreen"
+  ],
+  "incognito": "spanning",
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://claude.ai/*",
+    "https://gemini.google.com/*",
+    "https://www.perplexity.ai/*",
+    "https://perplexity.ai/*",
+    "https://grok.com/*",
+    "https://x.com/i/grok*",
+    "https://chat.deepseek.com/*",
+    "https://copilot.microsoft.com/*",
+    "https://chat.mistral.ai/*",
+    "https://www.meta.ai/*",
+    "https://meta.ai/*",
+    "https://arena.ai/*",
+    "https://lmarena.ai/*",
+    "https://chat.lmsys.org/*",
+    "https://www.kimi.com/*",
+    "https://kimi.com/*",
+    "https://kimi.moonshot.cn/*",
+    "https://www.kimi.moonshot.cn/*",
+    "https://www.doubao.com/*",
+    "https://doubao.com/*",
+    "https://chat.qwen.ai/*",
+    "https://www.qianwen.com/*",
+    "https://qianwen.com/*",
+    "https://yuanbao.tencent.com/*",
+    "https://chat.z.ai/*",
+    "https://aistudio.google.com/*",
+    "https://notebooklm.google.com/*",
+    "https://infinall.ai/*",
+    "https://*.infinall.ai/*"
+  ],
+  "optional_host_permissions": [
+    "https://www.google.com/*",
+    "https://google.com/*",
+    "https://www.google.co.in/*",
+    "https://www.google.co.uk/*",
+    "https://www.google.ca/*",
+    "https://www.google.com.au/*",
+    "https://www.google.de/*",
+    "https://www.google.fr/*",
+    "https://www.google.co.jp/*",
+    "https://www.google.com.br/*",
+    "https://www.google.es/*",
+    "https://www.google.it/*",
+    "https://www.bing.com/*",
+    "https://search.brave.com/*",
+    "https://duck.ai/*",
+    "https://duckduckgo.com/*",
+    "https://kagi.com/*",
+    "https://you.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "https://www.perplexity.ai/*",
+        "https://perplexity.ai/*",
+        "https://grok.com/*",
+        "https://x.com/i/grok*",
+        "https://chat.deepseek.com/*",
+        "https://copilot.microsoft.com/*",
+        "https://chat.mistral.ai/*",
+        "https://www.meta.ai/*",
+        "https://meta.ai/*",
+        "https://arena.ai/*",
+        "https://lmarena.ai/*",
+        "https://chat.lmsys.org/*",
+        "https://www.kimi.com/*",
+        "https://kimi.com/*",
+        "https://kimi.moonshot.cn/*",
+        "https://www.kimi.moonshot.cn/*",
+        "https://www.doubao.com/*",
+        "https://doubao.com/*",
+        "https://chat.qwen.ai/*",
+        "https://www.qianwen.com/*",
+        "https://qianwen.com/*",
+        "https://yuanbao.tencent.com/*",
+        "https://chat.z.ai/*",
+        "https://aistudio.google.com/*",
+        "https://notebooklm.google.com/*",
+        "https://infinall.ai/*",
+        "https://*.infinall.ai/*",
+        "https://www.google.com/search*",
+        "https://google.com/search*",
+        "https://www.google.com/ai*",
+        "https://www.google.co.in/search*",
+        "https://www.google.co.uk/search*",
+        "https://www.google.ca/search*",
+        "https://www.google.com.au/search*",
+        "https://www.google.de/search*",
+        "https://www.google.fr/search*",
+        "https://www.google.co.jp/search*",
+        "https://www.google.com.br/search*",
+        "https://www.google.es/search*",
+        "https://www.google.it/search*"
+      ],
+      "js": [
+        "shim.js",
+        "lib/turndown.js",
+        "lib/turndown-plugin-gfm.js",
+        "platforms/shared.js",
+        "platforms/chatgpt.js",
+        "platforms/claude.js",
+        "platforms/gemini.js",
+        "platforms/deepseek.js",
+        "platforms/perplexity.js",
+        "platforms/grok.js",
+        "platforms/copilot.js",
+        "platforms/arena.js",
+        "platforms/kimi.js",
+        "platforms/doubao.js",
+        "platforms/qwen.js",
+        "platforms/yuanbao.js",
+        "platforms/zai.js",
+        "platforms/mistral.js",
+        "platforms/metaai.js",
+        "platforms/aistudio.js",
+        "platforms/notebooklm.js",
+        "platforms/infinall.js",
+        "platforms/aimode.js",
+        "platforms/v1_1_stubs.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+E",
+        "mac": "Alt+Shift+E"
+      },
+      "description": "Open Universal AI Chat Exporter"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self';"
+  }
+}
